@@ -41791,6 +41791,11 @@ const MKAcct = (() => {
 </script><script>/* Miss K STEM Labs · XP hook for a course app (needs MXP, Store, LABS, APP from the page) */
 (() => {
   if (typeof Store === "undefined" || typeof LABS === "undefined") return;
+  /* Saved progress on this device belongs to one signed-in student. If someone else signs in
+     on the same browser, start from a clean slate and load only that student's own work. */
+  try { const U = typeof MKAcct !== "undefined" ? MKAcct.user() : null, ME = U && U.username ? String(U.username) : "";
+    if (ME && Store.data && Store.data.owner !== ME) { Store.data.labs = {}; Store.data.owner = ME; Store.save();
+      if (typeof renderApp === "function") try { renderApp(); } catch (e) {} } } catch (e) {}
   const FILE = (location.pathname.split("/").pop() || "").replace(/\?.*$/, "") || "lab.html";
   const meta = LABS.map(l => ({ id: l.id, title: l.title }));
   const css = `.xpchip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#3E4981;background:#fff;border:2px solid #e3e7f3;border-radius:999px;padding:3px 12px 3px 3px;font-weight:700;font-size:.85rem;line-height:1.1;white-space:nowrap}
