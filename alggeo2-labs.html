@@ -6435,5 +6435,97 @@ window.MK_GUIDES = (() => {
   if (!Route.get().lab) renderHome(Route.get().unit);
 })();
 </script><!--/XP-->
+<script>/* Miss K STEM Labs · printable worksheet: Explore, Practice, Check and Reflection on paper
+   for students who cannot use a computer. Teachers can also print a copy with the answer key. */
+(() => {
+  if (typeof LABS === "undefined" || typeof renderLab !== "function") return;
+  const H = s => String(s == null ? "" : s);
+  const isTeacher = () => { try { const s = MKAPI.session(); return !!(s && s.user && s.user.kind === "teacher"); } catch (e) { return false; } };
+  const lines = n => Array.from({ length: n }, () => '<div class="ln"></div>').join("");
+  function qBlock(q, n) {
+    let ans;
+    if (q.type === "mc") ans = `<ol class="opts" type="A">${q.opts.map(o => `<li>${o}</li>`).join("")}</ol>`;
+    else if (q.type === "text") ans = `<div class="blank">Answer: ______________________________</div>`;
+    else ans = `<div class="blank">Answer: ____________ ${q.unit ? H(q.unit) : ""}</div><div class="work">Work:</div>${lines(2)}`;
+    return `<div class="q"><div class="qt"><b>${n}.</b> ${q.q}</div>${ans}</div>`;
+  }
+  function keyLine(q, n) {
+    const a = q.type === "mc" ? `${"ABCDEFG"[q.ans]}. ${q.opts[q.ans]}` : correctText(q);
+    return `<li><b>${n}.</b> ${a}${q.sol ? ` <span class="why">— ${q.sol}</span>` : ""}</li>`;
+  }
+  window.printWorksheet = function (id, withKey) {
+    const lab = LABS.find(l => l.id === id); if (!lab) return;
+    const w = window.open("", "_blank");
+    if (!w) { alert("Please allow pop-ups for this site to print the worksheet."); return; }
+    const m = lab.mission || {};
+    const practice = makeSet(lab, 5, lab.gen ? 1 : 5), check = makeSet(lab, 4, lab.gen ? 2 : 4);
+    const prompt = lab.reflect || "Explain, in your own words, what you learned in this lab. Use one number or example from the simulation.";
+    const unit = (typeof UNITS !== "undefined" && UNITS[lab.u]) ? UNITS[lab.u].name : "";
+    const missionQ = { ...m, q: m.q || "" };
+    const key = withKey ? `<section class="key"><h2>Answer key (teacher copy)</h2>
+      <p><b>Mission:</b> ${m.type === "mc" ? `${"ABCDEFG"[m.ans]}. ${m.opts[m.ans]}` : correctText(m)}${m.sol ? ` <span class="why">— ${m.sol}</span>` : ""}</p>
+      <h3>Practice</h3><ol class="klist">${practice.map((q, i) => keyLine(q, i + 1)).join("")}</ol>
+      <h3>Check</h3><ol class="klist">${check.map((q, i) => keyLine(q, i + 1)).join("")}</ol></section>` : "";
+    w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${H(lab.title)} · worksheet</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;color:#1e2a38;margin:18px 26px;font-size:13.5px;line-height:1.45}
+h1{color:#3E4981;font-size:21px;margin:0 0 2px}h2{color:#3E4981;font-size:16px;margin:16px 0 6px;border-bottom:2px solid #3E4981;padding-bottom:2px}
+h3{font-size:14px;margin:10px 0 4px}.sub{color:#566373;margin:0 0 8px}
+.top{display:flex;justify-content:space-between;color:#566373;font-size:12px}.who{margin:8px 0 4px}.who span{display:inline-block;margin-right:22px}
+.note{background:#eef0f8;border:1px solid #c5cae6;border-radius:8px;padding:6px 10px;font-size:12.5px}
+.q{margin:8px 0 10px;break-inside:avoid}.opts{margin:4px 0 0 18px;padding-left:16px}.opts li{margin:2px 0}
+.blank{margin-top:6px}.work{margin-top:4px;color:#566373;font-size:12px}.ln{border-bottom:1px solid #aab0cc;height:22px}
+ol.steps{margin:4px 0 0 18px;padding-left:14px}dl{margin:4px 0}dt{font-weight:bold;display:inline}dd{display:inline;margin:0}dd:after{content:"";display:block;margin-bottom:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{border:1px dashed #9aa0c4;border-radius:8px;height:110px}
+.key{break-before:page}.klist{padding-left:0;list-style:none}.klist li{margin:3px 0}.why{color:#566373}
+.noprint{position:fixed;top:10px;right:10px}.noprint button{font:inherit;padding:6px 12px;border-radius:8px;border:2px solid #3E4981;background:#3E4981;color:#fff;cursor:pointer}
+svg{max-width:100%;height:auto}
+@page{margin:14mm}@media print{.noprint{display:none}body{margin:0}}
+</style></head><body>
+<div class="noprint"><button onclick="print()">🖨 Print / Save as PDF</button></div>
+<div class="top"><span>Miss K STEM Labs · ${H(APP.course)}</span><span>Paper version · ${withKey ? "teacher copy" : "student copy"}</span></div>
+<h1>${H(lab.title)}</h1><p class="sub">Unit ${H(lab.u)}${unit ? ": " + H(unit) : ""}${lab.tag ? " · " + H(lab.tag) : ""}</p>
+<div class="who"><span>Name ____________________________</span><span>Class ________</span><span>Date ____________</span></div>
+<p class="note">Complete all four parts on paper and hand this sheet to your teacher. Read the steps and vocabulary first; use your notebook if you need help.</p>
+<h2>1 · Explore</h2>
+<div class="cols"><div><h3>How the simulation works</h3><ol class="steps">${(lab.steps || []).map(s => `<li>${s}</li>`).join("")}</ol>
+${lab.everyday ? `<h3>Everyday physics</h3><p>${lab.everyday}</p>` : ""}${lab.tryThis ? `<h3>Try this</h3><p>${lab.tryThis}</p>` : ""}</div>
+<div><h3>Vocabulary</h3><dl>${(lab.vocab || []).map(([t, d]) => `<dt>${t}:</dt> <dd>${d}</dd>`).join("")}</dl></div></div>
+<h3>Your mission</h3>${qBlock(missionQ, "M")}
+<h2>2 · Practice</h2>${practice.map((q, i) => qBlock(q, i + 1)).join("")}
+<h2>3 · Check</h2>${check.map((q, i) => qBlock(q, i + 1)).join("")}
+<h2>4 · Reflection</h2><p>${prompt}</p>${lines(5)}
+${key}
+<script>setTimeout(function(){try{print()}catch(e){}},400)<\/script></body></html>`);
+    w.document.close();
+  };
+  const css = `.printws{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;color:#3E4981;background:#fff;border:2px solid #e3e7f3;border-radius:999px;padding:4px 12px}.printws:hover{border-color:#3E4981}`;
+  document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
+  const prev = renderLab;
+  renderLab = function (lab, tab) {
+    const out = prev.apply(this, arguments);
+    try {
+      const chips = document.querySelector("#main .hero .chips");
+      if (chips && document.querySelector("#main .tabs") && !chips.querySelector(".printws")) {
+        const b = document.createElement("button"); b.className = "printws"; b.type = "button";
+        b.title = "Print Explore, Practice, Check and Reflection on paper"; b.textContent = "🖨 Paper worksheet";
+        b.onclick = () => printWorksheet(lab.id, false); chips.appendChild(b);
+        if (isTeacher()) { const k = document.createElement("button"); k.className = "printws"; k.type = "button"; k.textContent = "🖨 With answer key"; k.onclick = () => printWorksheet(lab.id, true); chips.appendChild(k); }
+      }
+      const p = new URLSearchParams(location.hash.slice(1)).get("print");
+      if (p && document.querySelector("#main .tabs")) {
+        history.replaceState(null, "", location.pathname + location.search + "#lab=" + encodeURIComponent(lab.id) + "&tab=" + (tab || "explore"));
+        const body = document.getElementById("tabbody"), d = document.createElement("div");
+        d.className = "card"; d.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid #3E4981";
+        d.innerHTML = '<span><b>Paper version.</b> Open the worksheet with Explore, Practice, Check and Reflection, then print it or save it as a PDF.</span>';
+        const go = document.createElement("button"); go.className = "btn solid"; go.textContent = "🖨 Open paper worksheet";
+        go.onclick = () => printWorksheet(lab.id, p === "key" && isTeacher()); d.appendChild(go);
+        if (body) body.insertBefore(d, body.firstChild);
+      }
+    } catch (e) {}
+    return out;
+  };
+})();
+</script>
 </body>
 </html>
