@@ -42213,8 +42213,8 @@ ${key}
   const css = `.printws{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;color:#3E4981;background:#fff;border:2px solid #e3e7f3;border-radius:999px;padding:4px 12px}.printws:hover{border-color:#3E4981}`;
   document.head.insertAdjacentHTML("beforeend", `<style>${css}</style>`);
   const prev = renderLab;
-  renderLab = function (lab, tab) {
-    const out = prev.apply(this, arguments);
+  let PRINT = null;
+  function deco(lab, tab) {
     try {
       const chips = document.querySelector("#main .hero .chips");
       if (chips && document.querySelector("#main .tabs") && !chips.querySelector(".printws")) {
@@ -42223,19 +42223,22 @@ ${key}
         b.onclick = () => printWorksheet(lab.id, false); chips.appendChild(b);
         if (isTeacher()) { const k = document.createElement("button"); k.className = "printws"; k.type = "button"; k.textContent = "🖨 With answer key"; k.onclick = () => printWorksheet(lab.id, true); chips.appendChild(k); }
       }
-      const p = new URLSearchParams(location.hash.slice(1)).get("print");
-      if (p && document.querySelector("#main .tabs")) {
-        history.replaceState(null, "", location.pathname + location.search + "#lab=" + encodeURIComponent(lab.id) + "&tab=" + (tab || "explore"));
+      const p0 = new URLSearchParams(location.hash.slice(1)).get("print");
+      if (p0) { PRINT = { id: lab.id, mode: p0 }; history.replaceState(null, "", location.pathname + location.search + "#lab=" + encodeURIComponent(lab.id) + "&tab=" + (tab || "explore")); }
+      const p = PRINT && PRINT.id === lab.id ? PRINT.mode : null;
+      if (p && document.querySelector("#main .tabs") && !document.getElementById("paperbar")) {
         const body = document.getElementById("tabbody"), d = document.createElement("div");
-        d.className = "card"; d.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid #3E4981";
+        d.id = "paperbar"; d.className = "card"; d.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid #3E4981";
         d.innerHTML = '<span><b>Paper version.</b> Open the worksheet with Explore, Practice, Check and Reflection, then print it or save it as a PDF.</span>';
         const go = document.createElement("button"); go.className = "btn solid"; go.textContent = "🖨 Open paper worksheet";
         go.onclick = () => printWorksheet(lab.id, p === "key" && isTeacher()); d.appendChild(go);
         if (body) body.insertBefore(d, body.firstChild);
       }
     } catch (e) {}
-    return out;
-  };
+  }
+  renderLab = function (lab, tab) { const out = prev.apply(this, arguments); deco(lab, tab); return out; };
+  /* the page may already show a simulation before this script runs */
+  try { const r = Route.get(), l = r.lab && LABS.find(x => x.id === r.lab); if (l) deco(l, r.tab); } catch (e) {}
 })();
 </script>
 </body>
