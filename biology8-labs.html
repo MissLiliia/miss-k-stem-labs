@@ -17241,6 +17241,7 @@ window.MK_GUIDES = (() => {
     return `<li><b>${n}.</b> ${a}${q.sol ? ` <span class="why">— ${q.sol}</span>` : ""}</li>`;
   }
   window.printWorksheet = function (id, withKey) {
+    if (!isTeacher()) return;
     const lab = LABS.find(l => l.id === id); if (!lab) return;
     const w = window.open("", "_blank");
     if (!w) { alert("Please allow pop-ups for this site to print the worksheet."); return; }
@@ -17291,13 +17292,14 @@ ${key}
   const prev = renderLab;
   let PRINT = null;
   function deco(lab, tab) {
+    if (!isTeacher()) return;
     try {
       const chips = document.querySelector("#main .hero .chips");
       if (chips && document.querySelector("#main .tabs") && !chips.querySelector(".printws")) {
         const b = document.createElement("button"); b.className = "printws"; b.type = "button";
-        b.title = "Print Explore, Practice, Check and Reflection on paper"; b.textContent = "🖨 Paper worksheet";
+        b.title = "Print Explore, Practice, Check and Reflection on paper"; b.textContent = "🖨 Paper worksheet (student copy)";
         b.onclick = () => printWorksheet(lab.id, false); chips.appendChild(b);
-        if (isTeacher()) { const k = document.createElement("button"); k.className = "printws"; k.type = "button"; k.textContent = "🖨 With answer key"; k.onclick = () => printWorksheet(lab.id, true); chips.appendChild(k); }
+        { const k = document.createElement("button"); k.className = "printws"; k.type = "button"; k.textContent = "🖨 With answer key"; k.onclick = () => printWorksheet(lab.id, true); chips.appendChild(k); }
       }
       const p0 = new URLSearchParams(location.hash.slice(1)).get("print");
       if (p0) { PRINT = { id: lab.id, mode: p0 }; history.replaceState(null, "", location.pathname + location.search + "#lab=" + encodeURIComponent(lab.id) + "&tab=" + (tab || "explore")); }
