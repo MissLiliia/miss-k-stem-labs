@@ -3439,7 +3439,8 @@ var MKCore = (function () {
     progress: ["username", "course", "lab", "mission", "pRight", "pTried", "check", "checkTotal", "reflect", "xp", "updated", "doneAt"],
     events: ["username", "t", "course", "subject", "lab", "kind", "xp"],
     assign: ["id", "classId", "course", "lab", "title", "added", "by", "due", "late"],
-    coteach: ["classId", "email", "added", "by"]
+    coteach: ["classId", "email", "added", "by"],
+    looks: ["email", "avatar", "bg", "stickers", "hero", "updated"]
   };
   var COURSES = {
     "physics6-labs.html": ["Physics 6", 6, "physics"], "physics7-labs.html": ["Physics 7", 7, "physics"], "physics8-labs.html": ["Physics 8", 8, "physics"],
@@ -3834,6 +3835,21 @@ var MKCore = (function () {
     var out = {}; Object.keys(seasons).forEach(function (m) { out[m] = { entries: Object.keys(seasons[m]).map(function (u) { return seasons[m][u]; }).sort(function (a, b) { return b.xp - a.xp; }).slice(0, 100) }; });
     return ok({ updated: new Date().toISOString(), seasons: out });
   };
+
+  /* ----- teacher look: teachers may use any avatar, background, sticker and hero gear for free (no XP) */
+  function lookOk(id) { id = String(id || ""); return STARTER.indexOf(id) >= 0 || !!PRICES[id]; }
+  function heroFormOk(a) { a = String(a || ""); if (a.indexOf("hero~") !== 0 || a.length > 120) return false; var parts = a.split("~").slice(1);
+    return parts.length === 6 && parts[0].indexOf("b-") === 0 && parts.every(function (x) { return HERO_FREE.indexOf(x) >= 0 || !!PRICES[x]; }); }
+  A.myLook = function (DB, p, me) { if (me.kind !== "teacher") return err("Teachers only.");
+    var r = DB.all("looks").filter(function (x) { return x.email === me.email; })[0];
+    return ok({ look: r ? { avatar: r.avatar, bg: r.bg, stickers: String(r.stickers || "").split(",").filter(String), hero: r.hero || "" } : null }); };
+  A.saveLook = function (DB, p, me) { if (me.kind !== "teacher") return err("Teachers only.");
+    var av = String(p.avatar || ""), bg = String(p.bg || ""), hero = String(p.hero || "");
+    if (!(lookOk(av) || heroFormOk(av))) av = "rookie"; if (!lookOk(bg)) bg = "teal"; if (hero && !heroFormOk(hero)) hero = "";
+    var st = (p.stickers || []).map(String).filter(function (x) { return x.indexOf("s-") === 0 && !!PRICES[x]; }).slice(0, 80).join(",");
+    var row = { email: me.email, avatar: av, bg: bg, stickers: st, hero: hero, updated: now() };
+    if (DB.all("looks").some(function (x) { return x.email === me.email; })) DB.update("looks", function (x) { return x.email === me.email; }, row); else DB.insert("looks", row);
+    return ok({ look: { avatar: av, bg: bg, stickers: st ? st.split(",") : [], hero: hero } }); };
 
   var PUBLIC = { ping: 1, teacherLogin: 1, studentLogin: 1, leaderboard: 1, logout: 1 };
   function handle(DB, p) {

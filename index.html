@@ -136,6 +136,7 @@ select:disabled{background-color:#f1f3f7;color:#98a1ad}
 .slots button.on{background:#fff3bf;border-color:#f59f00;color:#1e2a38}
 .item .art.hero svg{transition:transform .25s}
 .item:hover .art.hero svg{transform:scale(1.08)}
+.tlookbar{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px}.tlookbar .tav{width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none}.tlookbar a{font-weight:700}
 
 /* leaderboard: arcade look */
 .arcade{background:radial-gradient(circle at 20% 0%,#2a1b6b 0%,transparent 45%),radial-gradient(circle at 90% 10%,#0b4a5a 0%,transparent 40%),#0d1029;color:#e7e9ff;min-height:80vh;padding-bottom:40px}
@@ -817,7 +818,8 @@ var MKCore = (function () {
     progress: ["username", "course", "lab", "mission", "pRight", "pTried", "check", "checkTotal", "reflect", "xp", "updated", "doneAt"],
     events: ["username", "t", "course", "subject", "lab", "kind", "xp"],
     assign: ["id", "classId", "course", "lab", "title", "added", "by", "due", "late"],
-    coteach: ["classId", "email", "added", "by"]
+    coteach: ["classId", "email", "added", "by"],
+    looks: ["email", "avatar", "bg", "stickers", "hero", "updated"]
   };
   var COURSES = {
     "physics6-labs.html": ["Physics 6", 6, "physics"], "physics7-labs.html": ["Physics 7", 7, "physics"], "physics8-labs.html": ["Physics 8", 8, "physics"],
@@ -1213,6 +1215,21 @@ var MKCore = (function () {
     return ok({ updated: new Date().toISOString(), seasons: out });
   };
 
+  /* ----- teacher look: teachers may use any avatar, background, sticker and hero gear for free (no XP) */
+  function lookOk(id) { id = String(id || ""); return STARTER.indexOf(id) >= 0 || !!PRICES[id]; }
+  function heroFormOk(a) { a = String(a || ""); if (a.indexOf("hero~") !== 0 || a.length > 120) return false; var parts = a.split("~").slice(1);
+    return parts.length === 6 && parts[0].indexOf("b-") === 0 && parts.every(function (x) { return HERO_FREE.indexOf(x) >= 0 || !!PRICES[x]; }); }
+  A.myLook = function (DB, p, me) { if (me.kind !== "teacher") return err("Teachers only.");
+    var r = DB.all("looks").filter(function (x) { return x.email === me.email; })[0];
+    return ok({ look: r ? { avatar: r.avatar, bg: r.bg, stickers: String(r.stickers || "").split(",").filter(String), hero: r.hero || "" } : null }); };
+  A.saveLook = function (DB, p, me) { if (me.kind !== "teacher") return err("Teachers only.");
+    var av = String(p.avatar || ""), bg = String(p.bg || ""), hero = String(p.hero || "");
+    if (!(lookOk(av) || heroFormOk(av))) av = "rookie"; if (!lookOk(bg)) bg = "teal"; if (hero && !heroFormOk(hero)) hero = "";
+    var st = (p.stickers || []).map(String).filter(function (x) { return x.indexOf("s-") === 0 && !!PRICES[x]; }).slice(0, 80).join(",");
+    var row = { email: me.email, avatar: av, bg: bg, stickers: st, hero: hero, updated: now() };
+    if (DB.all("looks").some(function (x) { return x.email === me.email; })) DB.update("looks", function (x) { return x.email === me.email; }, row); else DB.insert("looks", row);
+    return ok({ look: { avatar: av, bg: bg, stickers: st ? st.split(",") : [], hero: hero } }); };
+
   var PUBLIC = { ping: 1, teacherLogin: 1, studentLogin: 1, leaderboard: 1, logout: 1 };
   function handle(DB, p) {
     try {
@@ -1328,7 +1345,10 @@ function chip() {
   $("xpchip").innerHTML = `${avBox(d.profile, 34)}<span>⭐ ${fmt(T.earned)} XP<small>${L.rank.icon} Level ${L.n} · ${L.title}</small></span>`;
   $("demobar").hidden = !MXP.demo();
   const TCH = MKAcct.teacher(), STU = MKAcct.user();
-  $("hsign").hidden = !!(TCH || STU || MXP.demo()); $("hteach").hidden = !TCH; $("xpchip").hidden = !!TCH && !MXP.demo();
+  $("hsign").hidden = !!(TCH || STU || MXP.demo()); $("hteach").hidden = !TCH; $("xpchip").hidden = false;
+  if (TCH && !MXP.demo()) { const L = tLook(); $("xpchip").href = "#store"; $("xpchip").title = "My teacher look";
+    $("xpchip").innerHTML = `${avBox(L, 34)}<span>🍎 ${esc((n => n.length > 14 ? n.split(" ")[0] : n)(TCH.name || "Teacher"))}<small>Teacher look · free</small></span>`; }
+  else { $("xpchip").href = "#profile"; $("xpchip").title = "My profile"; }
   if (typeof accessUI === "function") try { accessUI(); } catch (e) {}
 }
 $("hsign").onclick = () => openSignIn("student");
@@ -1437,6 +1457,7 @@ function stickerBoard(p) {
 let storeTab = "avatar";
 const TIER = { starter: "Starter", common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary" };
 function renderStore() {
+  if (MKAcct.teacher() && !MXP.demo()) return renderTeacherStore();
   const d = MXP.load(), p = d.profile, T = MXP.totals(d);
   const list = MXP.ITEMS.filter(i => i.type === storeTab);
   if (storeTab === "hero") return renderLocker(d, p, T);
@@ -1453,6 +1474,55 @@ function renderStore() {
   document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { storeTab = b.dataset.st; renderStore(); });
   document.querySelectorAll("[data-eq]").forEach(b => b.onclick = async () => { MXP.equip(b.dataset.eq); renderStore(); chip(); await MKAcct.pushProfile(); });
   document.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => confirmBuy(b.dataset.buy));
+}
+/* ---------------- Teacher look: teachers pick any avatar, background, sticker and hero gear for free (no XP) ---------------- */
+let TLOOK = null;
+const TLOOK_DEFAULT = () => ({ avatar: "rookie", bg: "teal", stickers: [], hero: "" });
+const tKey = () => "missk-tlook-" + ((MKAcct.teacher() || {}).email || "");
+function tLook() {
+  const k = tKey(); if (TLOOK && TLOOK._k === k) return TLOOK;
+  let v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+  TLOOK = Object.assign(TLOOK_DEFAULT(), v || {}, { _k: k }); if (!TLOOK._pulled) tPull(); return TLOOK;
+}
+async function tPull() { const L = TLOOK; if (!L || L._pulled) return; L._pulled = 1;
+  try { const r = await MKAPI.call("myLook"); if (r && r.ok && r.look && TLOOK === L) { Object.assign(L, r.look, { stickers: r.look.stickers || [] }); tStore(); chip(); if ((location.hash || "") === "#store") renderStore(); if ((location.hash || "") === "#teacher" && $("tlookbar")) $("tlookbar").innerHTML = tLookBar(); } } catch (e) {} }
+function tStore() { try { const { _k, _pulled, ...v } = TLOOK; localStorage.setItem(tKey(), JSON.stringify(v)); } catch (e) {} }
+function tSave() { tStore(); chip(); const L = TLOOK; MKAPI.call("saveLook", { avatar: L.avatar, bg: L.bg, stickers: L.stickers, hero: L.hero }).catch(() => {}); }
+const tParts = () => { const h = tLook().hero; return MXP.isHero(h) ? h.split("~").slice(1) : ["b-hero1", "-", "-", "-", "-", "-"]; };
+const tLookBar = () => { const L = tLook(); return `${avBox(L, 52, "tav")}<span><b>My teacher look</b> ${L.stickers.map(id => (MXP.item(id) || {}).emoji || "").join(" ")}<br><a href="#store">🎨 Change avatar, background, stickers and hero — free for teachers</a></span>`; };
+function renderTeacherStore() {
+  const L = tLook(), TCH = MKAcct.teacher(), parts = tParts(), heroStr = MXP.heroId(parts);
+  const tabs = [["avatar", "🧑‍🚀 Avatars"], ["bg", "🖼️ Backgrounds"], ["sticker", "🏷️ Stickers"], ["hero", "🦸 Hero Locker"]];
+  let body = "";
+  if (storeTab === "hero") {
+    const k = MXP.SLOTS.findIndex(s => s[0] === lockSlot), withIt = id => { const p2 = parts.slice(); p2[k] = id; return MXP.heroId(p2); };
+    const worn = MXP.SLOTS.map(([sk, ic], i) => { const it = MXP.item(parts[i]); return it ? `<span>${ic} ${esc(it.name)}${i ? `<button data-toff="${i}" title="Take off">✕</button>` : ""}</span>` : ""; }).join("");
+    const items = MXP.ITEMS.filter(i => (i.type === "body" || i.type === "gear") && i.slot === lockSlot);
+    body = `<div class="locker"><div class="stage" style="background:${MXP.bgCss(L.bg)}"><div class="hv">${MXP.avatarSVG(heroStr, 230)}</div><h3>My hero</h3><div class="worn">${worn}</div>
+      ${L.avatar === heroStr ? `<button class="btn sm" disabled style="width:100%">✓ My hero is my avatar</button>` : `<button class="btn sm gold" id="tUseHero" style="width:100%">Use my hero as my avatar</button>`}</div>
+      <div><div class="slots">${MXP.SLOTS.map(([sk, ic, nm]) => `<button data-slot="${sk}" class="${lockSlot === sk ? "on" : ""}"><span>${ic}</span>${nm}</button>`).join("")}</div>
+      <div class="shop">${items.map(i => `<div class="item ${i.tier}"><div class="art hero" style="background:${MXP.bgCss(L.bg)}">${MXP.avatarSVG(withIt(i.id), 118)}<span class="tier">${TIER[i.tier]}</span></div><div class="body"><h4>${esc(i.name)}</h4><span class="price">🍎 Free for teachers</span>
+        ${parts[k] === i.id ? `<button class="btn sm" disabled>Wearing ✓</button>` : `<button class="btn sm gold" data-twear="${i.id}">Wear</button>`}</div></div>`).join("")}</div></div></div>`;
+  } else {
+    const list = MXP.ITEMS.filter(i => i.type === storeTab);
+    body = `<div class="shop">${list.map(i => { const on = i.type === "sticker" ? L.stickers.includes(i.id) : (L.avatar === i.id || L.bg === i.id);
+      const art = i.type === "sticker" ? `<div class="art stkart"><span class="tier">${TIER[i.tier]}</span><span class="se">${i.emoji}</span></div>` : i.type === "avatar" ? `<div class="art" style="background:${MXP.bgCss(L.bg)}">${MXP.avatarSVG(i.id, 104)}<span class="tier">${TIER[i.tier]}</span></div>` : `<div class="art" style="background:${i.css}"><span class="tier">${TIER[i.tier]}</span><span style="width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center">${MXP.avatarSVG(L.avatar, 62)}</span></div>`;
+      return `<div class="item ${i.tier}">${art}<div class="body"><h4>${esc(i.name)}</h4><span class="price">🍎 Free for teachers</span>
+        ${i.type === "sticker" ? `<button class="btn sm ${on ? "ghost" : "gold"}" data-tstk="${i.id}">${on ? "Remove" : "Add"}</button>` : on ? `<button class="btn sm" disabled>In use ✓</button>` : `<button class="btn sm gold" data-tuse="${i.id}">Use</button>`}</div></div>`; }).join("")}</div>`;
+  }
+  $("storeView").innerHTML = `
+  <div class="wallet"><div><small>Teacher mode</small><b>🍎 Everything is free</b><small>Teachers can use any avatar, background, sticker and hero gear without XP. Your look is saved to your teacher account. Students still earn their items with XP.</small></div>
+    <div class="preview2"><div class="pv" style="background:${MXP.bgCss(L.bg)}">${MXP.avatarSVG(L.avatar, 64)}</div><div><b style="font-size:18px">${esc(TCH.name || "Teacher")}</b><small>${L.stickers.map(id => (MXP.item(id) || {}).emoji || "").join(" ") || "My teacher look"}</small></div></div></div>
+  <div class="stabs">${tabs.map(([k, t]) => `<button data-st="${k}" class="${storeTab === k ? "on" : ""}">${t}</button>`).join("")}</div>${body}`;
+  const re = () => { tSave(); renderStore(); };
+  document.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { storeTab = b.dataset.st; renderStore(); });
+  document.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => { lockSlot = b.dataset.slot; renderStore(); });
+  document.querySelectorAll("[data-tuse]").forEach(b => b.onclick = () => { const it = MXP.item(b.dataset.tuse); if (it.type === "bg") L.bg = it.id; else L.avatar = it.id; re(); });
+  document.querySelectorAll("[data-tstk]").forEach(b => b.onclick = () => { const id = b.dataset.tstk; L.stickers = L.stickers.includes(id) ? L.stickers.filter(x => x !== id) : L.stickers.concat(id); re(); });
+  const setHero = p2 => { const h = MXP.heroId(p2), wasOn = L.avatar === MXP.heroId(parts); L.hero = h; if (wasOn || storeTab === "hero") L.avatar = h; re(); };
+  document.querySelectorAll("[data-twear]").forEach(b => b.onclick = () => { const p2 = parts.slice(); p2[MXP.SLOTS.findIndex(s => s[0] === lockSlot)] = b.dataset.twear; setHero(p2); });
+  document.querySelectorAll("[data-toff]").forEach(b => b.onclick = () => { const p2 = parts.slice(); p2[+b.dataset.toff] = "-"; setHero(p2); });
+  if ($("tUseHero")) $("tUseHero").onclick = () => { L.hero = heroStr; L.avatar = heroStr; re(); };
 }
 /* ---------------- Hero Locker: pick a body, then buy and equip gear in 5 slots ---------------- */
 let lockSlot = "body";
@@ -1577,7 +1647,7 @@ async function renderTeacher() {
     $("tsign").onclick = () => openSignIn("teacher"); return; }
   const tabs = [["classes", "🏫 My classes"], ["demo", "👀 Demo student"], ...(T.role === "admin" ? [["admin", "🔑 Manage teachers"]] : [])];
   if (!tabs.some(t => t[0] === TTAB)) TTAB = "classes";
-  v.innerHTML = `<div class="tbox thead"><div><h2 style="color:var(--navy)">Teacher area</h2><p class="note">Signed in as <b>${esc(T.name)}</b> · ${esc(T.email)} · ${T.role === "admin" ? "Website admin" : "Teacher"}${MKAPI.mode === "preview" ? " · <b>preview mode (this browser only)</b>" : ""}</p></div><button class="btn ghost sm" id="lout">Sign out</button></div>
+  v.innerHTML = `<div class="tbox thead"><div><h2 style="color:var(--navy)">Teacher area</h2><p class="note">Signed in as <b>${esc(T.name)}</b> · ${esc(T.email)} · ${T.role === "admin" ? "Website admin" : "Teacher"}${MKAPI.mode === "preview" ? " · <b>preview mode (this browser only)</b>" : ""}</p><div class="tlookbar" id="tlookbar">${tLookBar()}</div></div><button class="btn ghost sm" id="lout">Sign out</button></div>
     <div class="stabs">${tabs.map(([k, t]) => `<button data-tt="${k}" class="${TTAB === k ? "on" : ""}">${t}</button>`).join("")}</div><div id="tbody"><p class="note">Loading…</p></div>`;
   $("lout").onclick = async () => { await MKAPI.call("logout"); MKAPI.clear(); CUR_CLASS = null; TTAB = "classes"; renderTeacher(); chip(); };
   v.querySelectorAll("[data-tt]").forEach(b => b.onclick = () => { TTAB = b.dataset.tt; CUR_CLASS = null; renderTeacher(); });
