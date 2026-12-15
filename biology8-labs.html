@@ -16185,7 +16185,12 @@ var MKCore = (function () {
     "biology6-labs.html": ["Biology 6", 6, "biology"], "biology7-labs.html": ["Biology 7", 7, "biology"], "biology8-labs.html": ["Biology 8", 8, "biology"],
     "prealgebra-labs.html": ["Pre-Algebra", 6, "math"], "alggeo1-labs.html": ["Algebra & Geometry I", 7, "math"], "alggeo2-labs.html": ["Algebra & Geometry II", 8, "math"]
   };
-  var PRICES = { "panda": 150, "penguin": 150, "frog": 150, "owl": 200, "elephant": 400, "tiger": 400, "astronaut": 450, "scientist": 450, "octopus": 500, "alien": 900, "dragon": 1000, "wizard": 1000, "cyborg": 1100, "goldbot": 2000, "galaxycat": 2200, "lion": 2500, "chick": 120, "koala": 150, "bee": 150, "fox": 200, "sloth": 200, "puffer": 250, "redpanda": 250, "mango": 400, "beaker": 450, "shark": 500, "axolotl": 500, "dino": 550, "chameleon": 600, "rocket": 900, "knight": 1100, "ghost": 1300, "unicorn": 2800, "phoenix": 3500, "ocean": 200, "sunset": 200, "mint": 250, "circuit": 500, "periodic": 500, "space": 600, "bangkok": 1000, "aurora": 1200, "gold": 2500, "snow": 200, "songkran": 250, "jungle": 250, "blueprint": 450, "chalk": 500, "dna": 550, "reef": 600, "volcano": 1000, "market": 1100, "prism": 1200, "nebula": 3000, "s-atom": 60, "s-tube": 60, "s-micro": 60, "s-magnet": 60, "s-idea": 60, "s-ruler": 60, "s-abacus": 60, "s-sprout": 60, "s-elephant": 80, "s-mango": 80, "s-dna": 150, "s-scope": 150, "s-volcano": 150, "s-microbe": 150, "s-bolt": 200, "s-rainbow": 200, "s-tuktuk": 250, "s-dino": 250, "s-rocket": 400, "s-saturn": 400, "s-comet": 450, "s-trophy": 500, "s-crown": 800, "s-diamond": 900, "s-galaxy": 1000 };
+  var PRICES = {"panda":  150, "penguin":  150, "frog":  150, "owl":  200, "elephant":  400, "tiger":  400, "astronaut":  450, "scientist":  450, "octopus":  500, "alien":  900, "dragon":  1000, "wizard":  1000, "cyborg":  1100, "goldbot":  2000, "galaxycat":  2200, "lion":  2500, "chick":  120, "koala":  150, "bee":  150, "fox":  200, "sloth":  200, "puffer":  250, "redpanda":  250, "mango":  400, "beaker":  450, "shark":  500, "axolotl":  500, "dino":  550, "chameleon":  600, "rocket":  900, "knight":  1100, "ghost":  1300, "unicorn":  2800, "phoenix":  3500, "bunny":  150, "turtle":  150, "ladybug":  150, "hedgehog":  200, "cactus":  200, "capybara":  250, "parrot":  400, "monkey":  400, "polarbear":  450, "whale":  500, "jellyfish":  500, "sunny":  550, "planet":  1000, "mecha":  1200, "naga":  1300, "cosmicowl":  3000, "ocean":  200, "sunset":  200, "mint":  250, "circuit":  500, "periodic":  500, "space":  600, "bangkok":  1000, "aurora":  1200, "gold":  2500, "snow":  200, "songkran":  250, "jungle":  250, "blueprint":  450, "chalk":  500, "dna":  550, "reef":  600, "volcano":  1000, "market":  1100, "prism":  1200, "nebula":  3000, "sakura":  200, "dunes":  200, "ricefield":  250, "phuket":  250, "rain":  450, "cells":  500, "arcade":  550, "coderain":  600, "icecave":  600, "lanterns":  1000, "watarun":  1100, "observatory":  1200, "diamondsky":  3000, "s-atom":  60, "s-tube":  60, "s-micro":  60, "s-magnet":  60, "s-idea":  60, "s-ruler":  60, "s-abacus":  60, "s-sprout":  60, "s-elephant":  80, "s-mango":  80, "s-dna":  150, "s-scope":  150, "s-volcano":  150, "s-microbe":  150, "s-bolt":  200, "s-rainbow":  200, "s-tuktuk":  250, "s-dino":  250, "s-rocket":  400, "s-saturn":  400, "s-comet":  450, "s-trophy":  500, "s-crown":  800, "s-diamond":  900, "s-galaxy":  1000, "s-turtle":  60, "s-lotus":  60, "s-coconut":  60, "s-noodles":  70, "s-butterfly":  70, "s-star":  70, "s-moon":  80, "s-wave":  80, "s-hibiscus":  80, "s-brain":  150, "s-earth":  150, "s-puzzle":  150, "s-fire":  200, "s-ice":  200, "s-lantern":  250, "s-temple":  250, "s-robot":  400, "s-satellite":  450, "s-wand":  450, "s-dragon":  600, "s-unicorn":  900, "s-medal":  1000, "b-hero5":  150, "b-robo":  450, "b-alien":  650, "b-ice":  1000, "b-gold":  2500, "h-cap":  100, "h-goggles":  120, "h-wizard":  450, "h-knight":  500, "h-viking":  600, "h-space":  800, "h-chada":  1200, "h-crown":  2000, "a-hoodie":  120, "a-labcoat":  150, "a-leather":  300, "a-steel":  650, "a-space":  900, "a-gold":  1400, "a-diamond":  2500, "w-wood":  100, "w-ruler":  150, "w-shield":  350, "w-steel":  450, "w-wand":  550, "w-staff":  950, "w-laser":  1200, "w-trident":  2000, "k-backpack":  120, "k-cape":  250, "k-jetpack":  800, "k-angel":  950, "k-rainbow":  1000, "k-dragon":  1500, "p-chick":  150, "p-kitten":  250, "p-elephant":  450, "p-robopup":  600, "p-dragon":  1300};
+  // Hero Locker: free bodies + "-" (empty slot); a hero avatar is "hero~body~head~armor~hand~back~pet"
+  var HERO_FREE = ["b-hero1", "b-hero2", "b-hero3", "b-hero4", "-"];
+  function heroOk(a, owned) { a = String(a || ""); if (a.indexOf("hero~") !== 0 || a.length > 120) return false; var parts = a.split("~").slice(1);
+    if (parts.length !== 6 || parts[0].indexOf("b-") !== 0) return false;
+    return parts.every(function (x) { return HERO_FREE.indexOf(x) >= 0 || (PRICES[x] && owned.indexOf(x) >= 0); }); }
   var STARTER = ["rookie", "cat", "robot", "atom", "teal", "paper"];
 
   /* ---------------- tiny SHA-256 (pure JS, works in Apps Script and browsers) */
@@ -16546,7 +16551,7 @@ var MKCore = (function () {
     var cost = owned.reduce(function (a, i) { return a + (PRICES[i] || 0); }, 0);
     if (cost > T.earned) return err("Not enough XP for those items.");
     var patch = { owned: owned.join(","), spent: cost };
-    if (owned.indexOf(p.avatar) >= 0) patch.avatar = p.avatar; if (owned.indexOf(p.bg) >= 0) patch.bg = p.bg;
+    if (owned.indexOf(p.avatar) >= 0 || heroOk(p.avatar, owned)) patch.avatar = p.avatar; if (owned.indexOf(p.bg) >= 0) patch.bg = p.bg;
     if (p.nick != null) patch.nick = clean(p.nick, 16) || s.nick;
     DB.update("students", function (x) { return x.username === me.username; }, patch); return ok({ spent: cost });
   };
@@ -16631,9 +16636,11 @@ const MXP = (() => {
 
   /* ---------- levels: Lv n needs 100·n(n−1)/2 XP (0, 100, 300, 600, 1000, …) */
   const TITLES = ["Lab Rookie", "Explorer", "Investigator", "Experimenter", "Data Detective", "Analyst", "Problem Solver", "Scientist", "Senior Scientist", "Lab Leader", "Researcher", "Inventor", "Professor", "Mastermind", "STEM Legend",
-    "Quantum Thinker", "Rocket Scientist", "Nobel Hopeful", "Galaxy Brain", "Grand Inventor", "Chief Scientist", "Dean of Discovery", "Master of Elements", "Supernova", "Cosmic Genius", "Time Traveler", "Science Sage", "Universe Builder", "Living Legend", "Ultimate STEM Legend"];
+    "Quantum Thinker", "Rocket Scientist", "Nobel Hopeful", "Galaxy Brain", "Grand Inventor", "Chief Scientist", "Dean of Discovery", "Master of Elements", "Supernova", "Cosmic Genius", "Time Traveler", "Science Sage", "Universe Builder", "Living Legend", "Ultimate STEM Legend",
+    "Star Forger", "Nebula Navigator", "Quasar Quester", "Black Hole Explorer", "Gravity Guru", "Photon Pilot", "Atom Architect", "Molecule Maestro", "Cell Commander", "Equation Emperor",
+    "Theory Titan", "Discovery Dragon", "Lab Laureate", "Celestial Scholar", "Meteor Mind", "Comet Captain", "Planet Pioneer", "Galaxy Guardian", "Infinity Inventor", "STEM Immortal"];
   // rank tiers: every 5 levels a new rank with its own color and emblem
-  const RANKS = [["Bronze", "🥉", "#b08968"], ["Silver", "🥈", "#868e96"], ["Gold", "🥇", "#f59f00"], ["Platinum", "💠", "#1098ad"], ["Diamond", "💎", "#4263eb"], ["Legend", "👑", "#7048e8"], ["Mythic", "🌌", "#c2255c"]];
+  const RANKS = [["Bronze", "🥉", "#b08968"], ["Silver", "🥈", "#868e96"], ["Gold", "🥇", "#f59f00"], ["Platinum", "💠", "#1098ad"], ["Diamond", "💎", "#4263eb"], ["Legend", "👑", "#7048e8"], ["Mythic", "🌌", "#c2255c"], ["Titan", "⚡", "#0b7285"], ["Celestial", "🌠", "#d6336c"], ["Infinity", "♾️", "#212529"]];
   const need = n => 100 * n * (n - 1) / 2;
   const rankOf = n => { const r = RANKS[Math.min(Math.floor((n - 1) / 5), RANKS.length - 1)]; return { name: r[0], icon: r[1], color: r[2], step: (n - 1) % 5 + 1 }; };
   function level(xp) { let n = 1; while (xp >= need(n + 1)) n++; const lo = need(n), hi = need(n + 1);
@@ -16714,6 +16721,40 @@ const MXP = (() => {
     ["level10", "🔟", "Double Digits", "Reach Level 10", T => level(T.earned).n >= 10],
     ["level15", "🥇", "Gold Rank", "Reach Level 15", T => level(T.earned).n >= 15],
     ["level20", "💎", "Elite Scientist", "Reach Level 20", T => level(T.earned).n >= 20],
+    // ---- December update: higher achievement tiers
+    ["lab300", "🏰", "Lab Fortress", "Complete 300 labs", T => T.labsDone >= 300],
+    ["lab500", "🗿", "Lab Monument", "Complete 500 labs", T => T.labsDone >= 500],
+    ["perfect50", "🎖️", "Precision Pro", "Score 4/4 on 50 Checks", T => T.perfect >= 50],
+    ["perfect100", "🌟", "Perfectionist", "Score 4/4 on 100 Checks", T => T.perfect >= 100],
+    ["xp50k", "🚀", "50K Rocket", "Earn 50,000 XP", T => T.earned >= 50000],
+    ["xp100k", "🌌", "100K Galaxy", "Earn 100,000 XP", T => T.earned >= 100000],
+    ["streak60", "🌋", "Volcano Streak", "Learn 60 days in a row", T => T.streak >= 60],
+    ["streak100", "💫", "100-Day Legend", "Learn 100 days in a row", T => T.streak >= 100],
+    ["month5000", "🌞", "Monthly Megastar", "Earn 5,000 XP in one month", T => T.month >= 5000],
+    ["phys2000", "🛰️", "Physics Expert", "Earn 2,000 XP in Physics", T => T.bySubject.physics >= 2000],
+    ["chem2000", "🧫", "Chemistry Expert", "Earn 2,000 XP in Chemistry", T => T.bySubject.chemistry >= 2000],
+    ["bio2000", "🌿", "Biology Expert", "Earn 2,000 XP in Biology", T => T.bySubject.biology >= 2000],
+    ["math2000", "🧮", "Math Expert", "Earn 2,000 XP in Math", T => T.bySubject.math >= 2000],
+    ["phys5000", "⚛️", "Physics Legend", "Earn 5,000 XP in Physics", T => T.bySubject.physics >= 5000],
+    ["chem5000", "🔥", "Chemistry Legend", "Earn 5,000 XP in Chemistry", T => T.bySubject.chemistry >= 5000],
+    ["bio5000", "🦋", "Biology Legend", "Earn 5,000 XP in Biology", T => T.bySubject.biology >= 5000],
+    ["math5000", "♾️", "Math Legend", "Earn 5,000 XP in Math", T => T.bySubject.math >= 5000],
+    ["allsub2000", "🏛️", "STEM Grandmaster", "Earn 2,000 XP in every subject", T => Object.values(T.bySubject).every(x => x >= 2000)],
+    ["level25", "💎", "Diamond Mind", "Reach Level 25", T => level(T.earned).n >= 25],
+    ["level26", "👑", "Legend Rank", "Reach Level 26", T => level(T.earned).n >= 26],
+    ["level31", "🌌", "Mythic Rank", "Reach Level 31", T => level(T.earned).n >= 31],
+    ["level36", "⚡", "Titan Rank", "Reach Level 36", T => level(T.earned).n >= 36],
+    ["level41", "🌠", "Celestial Rank", "Reach Level 41", T => level(T.earned).n >= 41],
+    ["level46", "♾️", "Infinity Rank", "Reach Level 46", T => level(T.earned).n >= 46],
+    ["level50", "🏵️", "Level 50 Master", "Reach Level 50", T => level(T.earned).n >= 50],
+    ["collector25", "🧳", "Super Collector", "Buy 25 items in the store", (T, d) => (d.purchases || []).length >= 25],
+    ["collector50", "🏦", "Mega Collector", "Buy 50 items in the store", (T, d) => (d.purchases || []).length >= 50],
+    ["stickers30", "📚", "Sticker Album", "Collect 30 stickers", (T, d) => d.profile.owned.filter(id => (item(id) || {}).type === "sticker").length >= 30],
+    ["avatars10", "🎭", "Many Faces", "Own 10 bought avatars", (T, d) => d.profile.owned.filter(id => (item(id) || {}).type === "avatar" && item(id).price > 0).length >= 10],
+    ["bgs10", "🖼️", "World Traveler", "Own 10 bought backgrounds", (T, d) => d.profile.owned.filter(id => (item(id) || {}).type === "bg" && item(id).price > 0).length >= 10],
+    ["suitup", "🦸", "Suit Up", "Wear 3 pieces of hero equipment", (T, d) => heroParts(d).slice(1).filter(x => x !== "-").length >= 3],
+    ["fullgear", "🛡️", "Fully Equipped", "Fill all 5 hero equipment slots", (T, d) => heroParts(d).slice(1).every(x => x !== "-")],
+    ["legendgear", "⚜️", "Legendary Gear", "Own a legendary hero item", (T, d) => d.profile.owned.some(id => { const i = item(id); return i && (i.type === "gear" || i.type === "body") && i.tier === "legendary"; })],
   ];
   const badges = (d, T) => BADGES.map(([id, icon, name, desc, f]) => ({ id, icon, name, desc, got: !!f(T, d) }));
 
@@ -16768,12 +16809,76 @@ const MXP = (() => {
     ST("s-rocket", "🚀", "Rocket", 400, "epic"), ST("s-saturn", "🪐", "Saturn", 400, "epic"), ST("s-comet", "☄️", "Comet", 450, "epic"), ST("s-trophy", "🏆", "Trophy", 500, "epic"),
     ST("s-crown", "👑", "Crown", 800, "legendary"), ST("s-diamond", "💎", "Diamond", 900, "legendary"), ST("s-galaxy", "🌌", "Galaxy", 1000, "legendary"),
   ];
-  const ITEMS = [...AVATARS, ...BGS, ...STICKERS];
+  /* ---------- December update: more avatars, backgrounds, stickers */
+  AVATARS.push(
+    AV("bunny", "Bunny", 150, "common"), AV("turtle", "Sea Turtle", 150, "common"), AV("ladybug", "Ladybug", 150, "common"), AV("hedgehog", "Hedgehog", 200, "common"), AV("cactus", "Cactus Pal", 200, "common"), AV("capybara", "Capybara", 250, "common"),
+    AV("parrot", "Parrot", 400, "rare"), AV("monkey", "Monkey", 400, "rare"), AV("polarbear", "Polar Bear", 450, "rare"), AV("whale", "Blue Whale", 500, "rare"), AV("jellyfish", "Jellyfish", 500, "rare"), AV("sunny", "Sunny", 550, "rare"),
+    AV("planet", "Planet Pal", 1000, "epic"), AV("mecha", "Mecha Pilot", 1200, "epic"), AV("naga", "Naga Serpent", 1300, "epic"),
+    AV("cosmicowl", "Cosmic Owl", 3000, "legendary")
+  );
+  BGS.push(
+    BG("sakura", "Cherry Blossom", 200, "common", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70"><g fill="#fff" opacity=".75"><circle cx="12" cy="14" r="4"/><circle cx="17" cy="11" r="3"/><circle cx="50" cy="40" r="4"/><circle cx="55" cy="44" r="3"/><circle cx="28" cy="58" r="3"/></g></svg>')},linear-gradient(180deg,#ffdeeb,#fcc2d7 60%,#f783ac)`),
+    BG("dunes", "Desert Dunes", 200, "common", "radial-gradient(ellipse at 30% 100%,#e8590c 0%,transparent 55%),radial-gradient(ellipse at 80% 110%,#f08c00 0%,transparent 60%),linear-gradient(180deg,#ffe8cc,#ffc078 55%,#f76707)"),
+    BG("ricefield", "Rice Fields", 250, "common", "repeating-linear-gradient(170deg,#8ce99a 0 14px,#69db7c 14px 28px),linear-gradient(#a5d8ff,#a5d8ff)"),
+    BG("phuket", "Phuket Beach", 250, "common", "linear-gradient(180deg,#74c0fc 0%,#a5d8ff 40%,#22b8cf 41%,#15aabf 62%,#ffe8a1 63%,#ffd8a8 100%)"),
+    BG("rain", "Rainy Season", 450, "rare", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><g stroke="#d0ebff" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M8 4l-3 9M28 18l-3 9M18 30l-3 8"/></g></svg>')},linear-gradient(180deg,#495057,#1c7ed6)`),
+    BG("cells", "Under the Microscope", 500, "rare", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><g fill="none" stroke="#69db7c" stroke-width="2" opacity=".6"><circle cx="20" cy="20" r="14"/><circle cx="60" cy="50" r="16"/><circle cx="25" cy="65" r="10"/></g><g fill="#2b8a3e" opacity=".6"><circle cx="22" cy="18" r="4"/><circle cx="58" cy="52" r="5"/><circle cx="26" cy="64" r="3"/></g></svg>')},radial-gradient(circle,#ebfbee,#b2f2bb)`),
+    BG("arcade", "Pixel Arcade", 550, "rare", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><g opacity=".55"><rect x="0" y="0" width="12" height="12" fill="#f783ac"/><rect x="24" y="12" width="12" height="12" fill="#ffd43b"/><rect x="12" y="36" width="12" height="12" fill="#63e6be"/><rect x="36" y="30" width="6" height="6" fill="#74c0fc"/></g></svg>')},linear-gradient(135deg,#1b1f3b,#5f3dc4)`),
+    BG("coderain", "Code Rain", 600, "rare", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="80"><g fill="#40c057" opacity=".55" font-family="monospace" font-size="12"><text x="4" y="14">1</text><text x="4" y="30">0</text><text x="24" y="44">1</text><text x="24" y="60">1</text><text x="44" y="20">0</text><text x="44" y="76">1</text></g></svg>')},#0b1a0f`),
+    BG("icecave", "Ice Cave", 600, "rare", "radial-gradient(ellipse at 50% 120%,#e7f5ff 0%,transparent 50%),linear-gradient(160deg,#d0ebff,#4dabf7 45%,#1864ab)"),
+    BG("lanterns", "Lantern Festival", 1000, "epic", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90"><g fill="#ffa94d"><rect x="12" y="14" width="10" height="13" rx="4"/><rect x="58" y="40" width="12" height="15" rx="4"/><rect x="30" y="66" width="8" height="10" rx="3"/></g><g fill="#ffe066" opacity=".8"><circle cx="17" cy="22" r="3"/><circle cx="64" cy="49" r="3.5"/><circle cx="34" cy="72" r="2.5"/></g></svg>')},linear-gradient(180deg,#0b1d3a,#3b5bdb 70%,#f08c00)`),
+    BG("watarun", "Temple at Dawn", 1100, "epic", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120"><g fill="#2b2140" opacity=".85"><path d="M90 120V70l10-50 10 50v50z"/><path d="M60 120V90l8-25 8 25v30zM124 120V90l8-25 8 25v30z"/><rect x="0" y="110" width="200" height="10"/></g></svg>') } bottom/200px 120px repeat-x,linear-gradient(180deg,#ffa8a8,#ffd8a8 55%,#ffe066)`),
+    BG("observatory", "Star Observatory", 1200, "epic", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><g fill="#fff"><circle cx="10" cy="10" r="1"/><circle cx="70" cy="20" r="1.4"/><circle cx="40" cy="50" r="1"/><circle cx="85" cy="75" r="1.2"/><circle cx="20" cy="85" r=".8"/></g><path d="M30 60a40 40 0 0 1 60-30" fill="none" stroke="#fff" stroke-width=".6" opacity=".5"/></svg>')},radial-gradient(circle at 70% 20%,#4263eb,#1b1f3b 60%,#000)`),
+    BG("diamondsky", "Diamond Sky", 3000, "legendary", `${pat('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><g fill="#fff" opacity=".7"><path d="M15 5l4 6-4 6-4-6z"/><path d="M45 35l3 5-3 5-3-5z"/><circle cx="40" cy="12" r="1.2"/><circle cx="12" cy="45" r="1"/></g></svg>')},conic-gradient(from 90deg,#99e9f2,#d0bfff,#ffc9c9,#c3fae8,#99e9f2)`)
+  );
+  STICKERS.push(
+    ST("s-turtle", "🐢", "Turtle", 60, "common"), ST("s-lotus", "🪷", "Lotus", 60, "common"), ST("s-coconut", "🥥", "Coconut", 60, "common"), ST("s-noodles", "🍜", "Noodles", 70, "common"), ST("s-butterfly", "🦋", "Butterfly", 70, "common"),
+    ST("s-star", "⭐", "Star", 70, "common"), ST("s-moon", "🌙", "Moon", 80, "common"), ST("s-wave", "🌊", "Wave", 80, "common"), ST("s-hibiscus", "🌺", "Hibiscus", 80, "common"),
+    ST("s-brain", "🧠", "Big Brain", 150, "rare"), ST("s-earth", "🌍", "Earth", 150, "rare"), ST("s-puzzle", "🧩", "Puzzle", 150, "rare"), ST("s-fire", "🔥", "Fire", 200, "rare"), ST("s-ice", "🧊", "Ice Cube", 200, "rare"), ST("s-lantern", "🏮", "Lantern", 250, "rare"), ST("s-temple", "🛕", "Temple", 250, "rare"),
+    ST("s-robot", "🤖", "Robot", 400, "epic"), ST("s-satellite", "🛰️", "Satellite", 450, "epic"), ST("s-wand", "🪄", "Magic Wand", 450, "epic"), ST("s-dragon", "🐉", "Dragon", 600, "epic"),
+    ST("s-unicorn", "🦄", "Unicorn", 900, "legendary"), ST("s-medal", "🥇", "Gold Medal", 1000, "legendary")
+  );
+
+  /* ---------- Hero Locker: build your own hero (body + 5 equipment slots), like an avatar dress-up room */
+  const SLOTS = [["body", "🧍", "Body"], ["helm", "⛑️", "Head"], ["armor", "🛡️", "Armor"], ["hand", "⚔️", "Hand"], ["back", "🦸", "Back"], ["pet", "🐾", "Pet"]];
+  const BD = (id, name, price, tier, look) => ({ id, name, price, tier, look, type: "body", slot: "body" });
+  const BODIES = [
+    BD("b-hero1", "Explorer", 0, "starter", { skin: "#f1c27d", hair: "#5b3a29", style: "short" }),
+    BD("b-hero2", "Adventurer", 0, "starter", { skin: "#c68642", hair: "#1e2a38", style: "spiky" }),
+    BD("b-hero3", "Inventor", 0, "starter", { skin: "#8d5524", hair: "#1e2a38", style: "curly" }),
+    BD("b-hero4", "Navigator", 0, "starter", { skin: "#ffdbac", hair: "#e67700", style: "pony" }),
+    BD("b-hero5", "Field Scientist", 150, "common", { skin: "#e0ac69", hair: "#862e9c", style: "bob" }),
+    BD("b-robo", "Robot Hero", 450, "rare", { skin: "#adb5bd", hair: "#495057", style: "robot" }),
+    BD("b-alien", "Alien Hero", 650, "rare", { skin: "#8ce99a", hair: "#2b8a3e", style: "alien" }),
+    BD("b-ice", "Frost Hero", 1000, "epic", { skin: "#a5d8ff", hair: "#e7f5ff", style: "spiky" }),
+    BD("b-gold", "Golden Hero", 2500, "legendary", { skin: "#fcc419", hair: "#e67700", style: "short", shine: 1 }),
+  ];
+  const GR = (id, slot, name, price, tier) => ({ id, slot, name, price, tier, type: "gear" });
+  const GEAR = [
+    GR("h-cap", "helm", "Baseball Cap", 100, "common"), GR("h-goggles", "helm", "Lab Goggles", 120, "common"), GR("h-wizard", "helm", "Wizard Hat", 450, "rare"), GR("h-knight", "helm", "Knight Helmet", 500, "rare"),
+    GR("h-viking", "helm", "Viking Helmet", 600, "rare"), GR("h-space", "helm", "Space Helmet", 800, "epic"), GR("h-chada", "helm", "Golden Chada Crown", 1200, "epic"), GR("h-crown", "helm", "Royal Crown", 2000, "legendary"),
+    GR("a-hoodie", "armor", "School Hoodie", 120, "common"), GR("a-labcoat", "armor", "Lab Coat", 150, "common"), GR("a-leather", "armor", "Leather Armor", 300, "common"), GR("a-steel", "armor", "Steel Armor", 650, "rare"),
+    GR("a-space", "armor", "Space Suit", 900, "epic"), GR("a-gold", "armor", "Gold Armor", 1400, "epic"), GR("a-diamond", "armor", "Diamond Armor", 2500, "legendary"),
+    GR("w-wood", "hand", "Wooden Sword", 100, "common"), GR("w-ruler", "hand", "Ruler Sword", 150, "common"), GR("w-shield", "hand", "Hero Shield", 350, "rare"), GR("w-steel", "hand", "Steel Sword", 450, "rare"),
+    GR("w-wand", "hand", "Magic Wand", 550, "rare"), GR("w-staff", "hand", "Lightning Staff", 950, "epic"), GR("w-laser", "hand", "Laser Sword", 1200, "epic"), GR("w-trident", "hand", "Golden Trident", 2000, "legendary"),
+    GR("k-backpack", "back", "Explorer Backpack", 120, "common"), GR("k-cape", "back", "Hero Cape", 250, "common"), GR("k-jetpack", "back", "Jetpack", 800, "epic"), GR("k-angel", "back", "Angel Wings", 950, "epic"),
+    GR("k-rainbow", "back", "Rainbow Cape", 1000, "epic"), GR("k-dragon", "back", "Dragon Wings", 1500, "legendary"),
+    GR("p-chick", "pet", "Pet Chick", 150, "common"), GR("p-kitten", "pet", "Pet Kitten", 250, "common"), GR("p-elephant", "pet", "Baby Elephant", 450, "rare"), GR("p-robopup", "pet", "Robo Pup", 600, "rare"), GR("p-dragon", "pet", "Baby Dragon", 1300, "epic"),
+  ];
+  const ITEMS = [...AVATARS, ...BGS, ...STICKERS, ...BODIES, ...GEAR];
   const item = id => ITEMS.find(i => i.id === id);
-  function buy(id) { const d = load(), it = item(id), T = totals(d); if (!it) return "No such item."; if (d.profile.owned.includes(id)) return "You already own this.";
+  const owns = (d, id) => { const it = item(id); return !!it && (it.price === 0 && (it.type === "body" || it.tier === "starter") || d.profile.owned.includes(id)); };
+  const heroParts = d => d.profile.hero && d.profile.hero.length === 6 ? d.profile.hero.slice() : (parseHero(d.profile.avatar) || HERO_DEFAULT.slice());
+  function wearOn(d, it) { const parts = heroParts(d), k = SLOTS.findIndex(s => s[0] === it.slot); if (k < 0) return; parts[k] = it.id; d.profile.hero = parts; d.profile.avatar = heroId(parts); }
+  function buy(id) { const d = load(), it = item(id), T = totals(d); if (!it) return "No such item."; if (owns(d, id)) return "You already own this.";
     if (T.coins < it.price) return `You need ${it.price - T.coins} more XP.`; d.spent = (d.spent || 0) + it.price; d.profile.owned.push(id); d.purchases.push({ id, price: it.price, t: Date.now() });
-    if (it.type === "avatar") d.profile.avatar = id; else if (it.type === "bg") d.profile.bg = id; save(d); return ""; }
-  function equip(id) { const d = load(), it = item(id); if (!it || !d.profile.owned.includes(id) || it.type === "sticker") return; if (it.type === "avatar") d.profile.avatar = id; else d.profile.bg = id; save(d); }
+    if (it.type === "avatar") d.profile.avatar = id; else if (it.type === "bg") d.profile.bg = id; else if (it.type === "body" || it.type === "gear") wearOn(d, it); save(d); return ""; }
+  function equip(id) { const d = load();
+    if (id === "hero") { d.profile.avatar = heroId(heroParts(d)); save(d); return; }
+    const it = item(id); if (!it || !owns(d, id) || it.type === "sticker") return;
+    if (it.type === "avatar") d.profile.avatar = id; else if (it.type === "bg") d.profile.bg = id; else wearOn(d, it); save(d); }
+  // take off a piece of equipment (slot index 1–5); the body always stays
+  function unequip(slot) { const d = load(), parts = heroParts(d), k = SLOTS.findIndex(s => s[0] === slot); if (k < 1) return; parts[k] = "-"; d.profile.hero = parts; d.profile.avatar = heroId(parts); save(d); }
   const bgCss = id => { const i = item(id); return i && i.type === "bg" ? i.css : BGS[0].css; };
 
   /* ---------- avatar drawings (original SVG, 100×100) */
@@ -16823,12 +16928,109 @@ const MXP = (() => {
     phoenix: () => P("M50 8c8 10 6 20 0 26 10-8 24-8 32 4-10-2-17 2-19 8 9-2 19 4 21 15-20-9-27 2-34 23-7-21-14-32-34-23 2-11 12-17 21-15-2-6-9-10-19-8 8-12 22-12 32-4-6-6-8-16 0-26z", "#ff922b") + P("M50 22c4 8 2 14-2 18 8-4 16-2 20 4-14 0-18 8-18 18 0-10-4-18-18-18 4-6 12-8 20-4-4-4-6-10-2-18z", "#ffd43b") + C(50, 60, 15, "#ffe066") + eyes(58, 6, "#5c2d00", 3) + P("M47 63h6l-3 6z", "#e8590c"),
     lion: () => [...Array(14)].map((_, i) => { const a = i / 14 * 6.283; return C(50 + 32 * Math.cos(a), 54 + 32 * Math.sin(a), 11, "#c2410c"); }).join("") + C(50, 54, 26, "#ffa94d") + P("M30 22l6-14 8 10 6-14 6 14 8-10 6 14z", "#ffd43b", 'stroke="#e67700" stroke-width="1.5"') + eyes(50, 10) + P("M45 60h10l-5 6z", "#5c2d00") + smile(68, 5),
   };
-  function avatarSVG(id, size = 64, bgId) {
-    const body = (DRAW[id] || DRAW.rookie)();
-    return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${(item(id) || {}).name || "avatar"}">${body}</svg>`;
-  }
+  /* ---------- December update: new avatar drawings */
+  Object.assign(DRAW, {
+    bunny: () => E(38, 24, 7, 18, "#f8f9fa", 'stroke="#dee2e6" stroke-width="2"') + E(62, 24, 7, 18, "#f8f9fa", 'stroke="#dee2e6" stroke-width="2"') + E(38, 24, 3.5, 12, "#ffc9c9") + E(62, 24, 3.5, 12, "#ffc9c9") + C(50, 58, 28, "#f8f9fa", 'stroke="#dee2e6" stroke-width="2"') + eyes(54, 11) + P("M46 62h8l-4 4z", "#f783ac") + smile(68, 5) + cheeks(64),
+    turtle: () => E(50, 64, 36, 24, "#2b8a3e") + P("M38 52l12-8 12 8-4 14H42z", "#69db7c", 'opacity=".6"') + E(24, 80, 8, 5, "#8ce99a") + E(76, 80, 8, 5, "#8ce99a") + C(50, 34, 17, "#8ce99a") + eyes(32, 7, "#1e2a38", 3.4) + smile(39, 5),
+    ladybug: () => C(50, 58, 30, "#fa5252") + P("M50 28v60", "none", 'stroke="#1e2a38" stroke-width="2.5"') + C(36, 52, 5, "#1e2a38") + C(64, 52, 5, "#1e2a38") + C(38, 72, 4.5, "#1e2a38") + C(62, 72, 4.5, "#1e2a38") + P("M28 34a22 18 0 0 1 44 0z", "#1e2a38") + C(41, 28, 4, "#fff") + C(59, 28, 4, "#fff") + C(42, 28, 2, "#1e2a38") + C(60, 28, 2, "#1e2a38") + P("M42 14l-6-8M58 14l6-8", "none", 'stroke="#1e2a38" stroke-width="2.5"'),
+    hedgehog: () => [...Array(18)].map((_, i) => { const a = Math.PI + i / 17 * Math.PI; return P(`M${(50 + 26 * Math.cos(a)).toFixed(1)} ${(58 + 26 * Math.sin(a)).toFixed(1)}L${(50 + 42 * Math.cos(a)).toFixed(1)} ${(58 + 42 * Math.sin(a)).toFixed(1)}`, "none", 'stroke="#8c5a3c" stroke-width="6" stroke-linecap="round"'); }).join("") + E(50, 60, 30, 26, "#a0643c") + E(50, 64, 22, 18, "#ffe8cc") + eyes(58, 9) + C(50, 68, 3.5, "#1e2a38") + cheeks(68),
+    cactus: () => P("M30 78h40l-5 16H35z", "#e8590c") + `<rect x="36" y="22" width="28" height="58" rx="14" fill="#40c057"/><rect x="18" y="40" width="12" height="22" rx="6" fill="#40c057"/><rect x="70" y="34" width="12" height="22" rx="6" fill="#40c057"/>` + C(50, 20, 5, "#f783ac") + eyes(46, 7, "#1e2a38", 3.4) + smile(56, 5) + cheeks(54),
+    capybara: () => C(26, 32, 7, "#8b5a2b") + C(74, 32, 7, "#8b5a2b") + E(50, 58, 34, 28, "#a47148") + E(50, 68, 17, 12, "#8b5a2b") + C(45, 66, 1.8, "#1e2a38") + C(55, 66, 1.8, "#1e2a38") + P("M33 50h9M58 50h9", "none", 'stroke="#1e2a38" stroke-width="3" stroke-linecap="round"') + C(50, 28, 8, "#ff922b") + P("M50 20v-4", "none", 'stroke="#40c057" stroke-width="3"'),
+    parrot: () => P("M42 22c0-10 6-16 8-18 2 4 4 10 2 18zM52 22c2-8 8-12 12-12-2 6-4 10-8 14z", "#ffd43b") + C(50, 52, 30, "#fa5252") + E(50, 66, 18, 14, "#ffe066") + C(38, 44, 9, "#fff") + C(62, 44, 9, "#fff") + C(38, 45, 4, "#1e2a38") + C(62, 45, 4, "#1e2a38") + P("M44 54q6-4 12 0l-6 14z", "#343a40"),
+    monkey: () => C(22, 50, 11, "#a0643c") + C(78, 50, 11, "#a0643c") + C(22, 50, 6, "#f3d9b1") + C(78, 50, 6, "#f3d9b1") + C(50, 50, 28, "#a0643c") + P("M30 52c0-14 8-18 20-12 12-6 20-2 20 12 0 14-9 24-20 24S30 66 30 52z", "#f3d9b1") + eyes(50, 9) + smile(64, 6),
+    polarbear: () => C(28, 28, 9, "#fff", 'stroke="#dee2e6" stroke-width="2"') + C(72, 28, 9, "#fff", 'stroke="#dee2e6" stroke-width="2"') + C(50, 54, 30, "#fff", 'stroke="#dee2e6" stroke-width="2"') + E(50, 66, 13, 10, "#f1f3f5") + E(50, 62, 5, 3.5, "#1e2a38") + eyes(48, 12) + smile(70, 4) + C(80, 18, 3, "#a5d8ff") + C(18, 70, 2, "#a5d8ff"),
+    whale: () => P("M50 22v-8M50 14q-6-6-10-2M50 14q6-6 10-2", "none", 'stroke="#74c0fc" stroke-width="3" stroke-linecap="round"') + P("M12 58c0-20 16-32 38-32s38 12 38 32-17 26-38 26S12 78 12 58z", "#4dabf7") + E(50, 74, 28, 10, "#e7f5ff") + eyes(52, 14) + smile(62, 6) + cheeks(60),
+    jellyfish: () => [26, 38, 50, 62, 74].map((x, i) => P(`M${x} 56q${i % 2 ? 6 : -6} 10 0 18t0 18`, "none", 'stroke="#e599f7" stroke-width="4" stroke-linecap="round"')).join("") + P("M16 58c0-22 15-38 34-38s34 16 34 38z", "#da77f2") + C(36, 34, 4, "#fff", 'opacity=".6"') + eyes(46, 10) + smile(52, 5),
+    sunny: () => [...Array(12)].map((_, i) => { const a = i / 12 * 6.283; return P(`M${(50 + 30 * Math.cos(a - .14)).toFixed(1)} ${(50 + 30 * Math.sin(a - .14)).toFixed(1)}L${(50 + 46 * Math.cos(a)).toFixed(1)} ${(50 + 46 * Math.sin(a)).toFixed(1)}L${(50 + 30 * Math.cos(a + .14)).toFixed(1)} ${(50 + 30 * Math.sin(a + .14)).toFixed(1)}z`, "#ffa94d"); }).join("") + C(50, 50, 30, "#ffd43b") + `<rect x="30" y="40" width="16" height="10" rx="4" fill="#1e2a38"/><rect x="54" y="40" width="16" height="10" rx="4" fill="#1e2a38"/><path d="M46 44h8" stroke="#1e2a38" stroke-width="3"/>` + smile(60, 8) + cheeks(58),
+    planet: () => C(50, 50, 28, "#9775fa") + P("M24 40q26 8 52-2M26 60q24 6 48-2", "none", 'stroke="#b197fc" stroke-width="5" opacity=".7"') + eyes(46, 10) + smile(58, 6) + E(50, 54, 46, 10, "none", 'stroke="#ffd43b" stroke-width="4" transform="rotate(-14 50 54)"') + C(84, 18, 3, "#ffd43b") + C(14, 84, 2, "#ffd43b"),
+    mecha: () => P("M22 30 14 14l14 8zM78 30l8-16-14 8z", "#f03e3e") + `<rect x="20" y="22" width="60" height="62" rx="16" fill="#364fc7" stroke="#1e2a38" stroke-width="3"/><rect x="28" y="38" width="44" height="16" rx="8" fill="#63e6be"/>` + C(40, 46, 3, "#fff") + C(60, 46, 3, "#fff") + `<rect x="38" y="64" width="24" height="10" rx="3" fill="#1e2a38"/><path d="M42 64v10M48 64v10M54 64v10" stroke="#748ffc" stroke-width="2"/>` + C(50, 22, 5, "#ffd43b"),
+    naga: () => P("M18 88c8-18 30-10 34-26 4-14-12-18-8-30", "none", 'stroke="#0ca678" stroke-width="14" stroke-linecap="round"') + P("M30 26 36 6l6 16 8-18 8 18 6-16 6 20z", "#ffd43b", 'stroke="#f08c00" stroke-width="1.5"') + E(50, 40, 24, 20, "#20c997") + E(50, 50, 14, 7, "#96f2d7") + eyes(36, 10, "#1e2a38", 4) + P("M50 56v8M50 64l-4 4M50 64l4 4", "none", 'stroke="#e03131" stroke-width="2" stroke-linecap="round"'),
+    cosmicowl: () => P("M22 30 32 12l8 14zM78 30 68 12l-8 14z", "#5f3dc4") + E(50, 56, 32, 34, "#3b5bdb") + E(50, 66, 20, 20, "#748ffc") + C(30, 70, 1.4, "#fff") + C(70, 30, 1.2, "#fff") + C(64, 76, 1.6, "#fff") + C(38, 46, 11, "#fff") + C(62, 46, 11, "#fff") + C(38, 46, 5.5, "#5f3dc4") + C(62, 46, 5.5, "#5f3dc4") + P("M46 54h8l-4 7z", "#ffd43b") + P("M50 8l2.5 5 5.5.8-4 3.9.9 5.5L50 20.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z", "#ffd43b"),
+  });
 
-  return { KEY, key, student, RULES, SUBJECTS, SUBJECT_OF, level, LEVELS, RANKS, load, save, blank, totals, sync, badges, AVATARS, BGS, STICKERS, ITEMS, item, buy, equip, bgCss, avatarSVG, monthOf, thisMonth, demo, need };
+  /* ---------- Hero drawing: body + equipment layers (back → body → armor → hand → head gear → pet) */
+  const HERO_DEFAULT = ["b-hero1", "-", "-", "-", "-", "-"];
+  const isHero = id => typeof id === "string" && id.indexOf("hero~") === 0;
+  const parseHero = id => { if (!isHero(id)) return null; const p = id.split("~").slice(1, 7); while (p.length < 6) p.push("-"); return p.map(x => x || "-"); };
+  const heroId = parts => "hero~" + parts.map(x => x || "-").join("~");
+  const BACK = {
+    "k-backpack": () => `<rect x="31" y="50" width="38" height="24" rx="6" fill="#e8590c"/><rect x="31" y="50" width="38" height="6" rx="3" fill="#d9480f"/>`,
+    "k-cape": () => P("M38 50h24l14 40H24z", "#e03131"),
+    "k-rainbow": () => `<defs><linearGradient id="rbc" x1="0" x2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".25" stop-color="#ffd43b"/><stop offset=".5" stop-color="#69db7c"/><stop offset=".75" stop-color="#4dabf7"/><stop offset="1" stop-color="#9775fa"/></linearGradient></defs>` + P("M38 50h24l16 40H22z", "url(#rbc)"),
+    "k-jetpack": () => `<rect x="26" y="48" width="12" height="26" rx="6" fill="#868e96"/><rect x="62" y="48" width="12" height="26" rx="6" fill="#868e96"/>` + P("M28 74l4 14 4-14zM64 74l4 14 4-14z", "#ff922b") + P("M30 74l2 8 2-8zM66 74l2 8 2-8z", "#ffe066"),
+    "k-angel": () => P("M38 56C22 40 8 44 6 58c8-2 14 2 18 6-6 0-10 4-10 8 8-4 16-2 24-6z", "#fff", 'stroke="#ced4da" stroke-width="1.5"') + P("M62 56c16-16 30-12 32 2-8-2-14 2-18 6 6 0 10 4 10 8-8-4-16-2-24-6z", "#fff", 'stroke="#ced4da" stroke-width="1.5"'),
+    "k-dragon": () => P("M38 56 8 36l6 14-8 2 10 8-6 6 28-4z", "#7048e8") + P("M62 56l30-20-6 14 8 2-10 8 6 6-28-4z", "#7048e8") + P("M38 56 14 46M62 56l24-10", "none", 'stroke="#4c2fa8" stroke-width="2"'),
+  };
+  function heroBody(b) {
+    const L = (BODIES.find(x => x.id === b) || BODIES[0]).look, s = L.skin, h = L.hair, robot = L.style === "robot", alien = L.style === "alien";
+    let g = `<rect x="41" y="72" width="7" height="17" rx="3" fill="#364fc7"/><rect x="52" y="72" width="7" height="17" rx="3" fill="#364fc7"/>` + E(44, 90, 6, 3.5, "#1e2a38") + E(56, 90, 6, 3.5, "#1e2a38");
+    g += `<rect x="28" y="51" width="9" height="20" rx="4.5" fill="#4dabf7"/><rect x="63" y="51" width="9" height="20" rx="4.5" fill="#4dabf7"/>` + C(32.5, 72, 4.5, s) + C(67.5, 72, 4.5, s);
+    g += `<rect x="36" y="49" width="28" height="27" rx="8" fill="#4dabf7"/>`;
+    if (robot) g += `<rect x="33" y="17" width="34" height="32" rx="8" fill="${s}" stroke="#495057" stroke-width="2.5"/><line x1="50" y1="17" x2="50" y2="9" stroke="#495057" stroke-width="2.5"/>` + C(50, 8, 3, "#fa5252") + `<rect x="38" y="26" width="24" height="10" rx="5" fill="#1e2a38"/>` + C(44, 31, 2.5, "#63e6be") + C(56, 31, 2.5, "#63e6be") + `<rect x="43" y="40" width="14" height="3" rx="1.5" fill="#495057"/>`;
+    else {
+      if (alien) g += P("M42 20 36 8M58 20l6-12", "none", `stroke="${h}" stroke-width="2.5"`) + C(36, 8, 3, "#ffd43b") + C(64, 8, 3, "#ffd43b");
+      if (L.style === "pony") g += E(68, 36, 6, 12, h, 'transform="rotate(20 68 36)"');
+      g += C(50, 33, 16, s) + (L.shine ? C(44, 26, 4, "#fff", 'opacity=".45"') : "");
+      if (L.style === "short") g += P("M34 32c0-12 7-18 16-18s16 6 16 18c-4-6-9-8-16-8s-12 2-16 8z", h);
+      if (L.style === "spiky") g += P("M34 31l2-12 5 5 3-9 6 7 6-7 3 9 5-5 2 12c-5-5-10-6-16-6s-11 1-16 6z", h);
+      if (L.style === "curly") g += [36, 42, 50, 58, 64].map((x, i) => C(x, i % 2 ? 18 : 21, 6.5, h)).join("") + C(34, 27, 5, h) + C(66, 27, 5, h);
+      if (L.style === "pony") g += P("M34 32c0-12 7-18 16-18s16 6 16 18c-6-8-12-10-16-10s-10 2-16 10z", h);
+      if (L.style === "bob") g += P("M33 38c-2-16 6-24 17-24s19 8 17 24h-5c0-8-4-12-12-12s-12 4-12 12z", h);
+      g += alien ? E(44, 34, 3.4, 4.6, "#1e2a38") + E(56, 34, 3.4, 4.6, "#1e2a38") : C(44, 34, 2.4, "#1e2a38") + C(56, 34, 2.4, "#1e2a38") + C(44.8, 33.2, .8, "#fff") + C(56.8, 33.2, .8, "#fff");
+      g += `<path d="M45 40q5 4 10 0" fill="none" stroke="#1e2a38" stroke-width="2" stroke-linecap="round"/>` + C(40, 39, 2.6, "#ff8fa3", 'opacity=".5"') + C(60, 39, 2.6, "#ff8fa3", 'opacity=".5"');
+    }
+    return g;
+  }
+  const ARMOR = {
+    "a-hoodie": () => `<rect x="35" y="48" width="30" height="29" rx="8" fill="#e64980"/><rect x="27" y="50" width="10" height="21" rx="5" fill="#e64980"/><rect x="63" y="50" width="10" height="21" rx="5" fill="#e64980"/><rect x="42" y="62" width="16" height="8" rx="3" fill="#c2255c"/>` + P("M44 49q6 6 12 0", "none", 'stroke="#fff" stroke-width="2"'),
+    "a-labcoat": () => `<rect x="34" y="48" width="32" height="34" rx="7" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.5"/><rect x="27" y="50" width="10" height="21" rx="5" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.5"/><rect x="63" y="50" width="10" height="21" rx="5" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.5"/>` + P("M44 48l6 12 6-12", "#4dabf7") + `<rect x="54" y="62" width="7" height="6" rx="1" fill="none" stroke="#adb5bd" stroke-width="1.5"/>` + C(57, 60, 1.5, "#fa5252"),
+    "a-leather": () => `<rect x="35" y="48" width="30" height="29" rx="8" fill="#a0643c"/><rect x="27" y="50" width="10" height="20" rx="5" fill="#8c5a3c"/><rect x="63" y="50" width="10" height="20" rx="5" fill="#8c5a3c"/>` + P("M36 52l28 20M64 52 36 72", "none", 'stroke="#5c3a21" stroke-width="3"') + `<rect x="35" y="68" width="30" height="5" fill="#5c3a21"/>`,
+    "a-steel": () => `<rect x="35" y="48" width="30" height="29" rx="7" fill="#ced4da" stroke="#495057" stroke-width="2"/>` + E(32, 52, 8, 6, "#adb5bd", 'stroke="#495057" stroke-width="2"') + E(68, 52, 8, 6, "#adb5bd", 'stroke="#495057" stroke-width="2"') + P("M50 50v26M38 62h24", "none", 'stroke="#868e96" stroke-width="2"') + C(50, 62, 4, "#4dabf7"),
+    "a-space": () => `<rect x="34" y="48" width="32" height="30" rx="8" fill="#f1f3f5" stroke="#868e96" stroke-width="2"/><rect x="27" y="50" width="10" height="21" rx="5" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/><rect x="63" y="50" width="10" height="21" rx="5" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/><rect x="42" y="56" width="16" height="11" rx="2" fill="#1c7ed6"/>` + C(46, 61, 1.8, "#fa5252") + C(54, 61, 1.8, "#40c057"),
+    "a-gold": () => `<rect x="35" y="48" width="30" height="29" rx="7" fill="#fcc419" stroke="#e67700" stroke-width="2"/>` + E(32, 52, 8, 6, "#ffd43b", 'stroke="#e67700" stroke-width="2"') + E(68, 52, 8, 6, "#ffd43b", 'stroke="#e67700" stroke-width="2"') + P("M50 52l5 8-5 8-5-8z", "#fa5252") + P("M38 72h24", "none", 'stroke="#e67700" stroke-width="2"'),
+    "a-diamond": () => `<rect x="35" y="48" width="30" height="29" rx="7" fill="#66d9e8" stroke="#1098ad" stroke-width="2"/>` + E(32, 52, 8, 6, "#99e9f2", 'stroke="#1098ad" stroke-width="2"') + E(68, 52, 8, 6, "#99e9f2", 'stroke="#1098ad" stroke-width="2"') + P("M38 50l12 14 12-14M38 76l12-12 12 12", "none", 'stroke="#e3fafc" stroke-width="2"') + C(42, 56, 1.5, "#fff"),
+  };
+  const HAND = {
+    "w-wood": () => `<g transform="rotate(-30 68 72)"><rect x="66" y="40" width="5" height="30" rx="2" fill="#c08457"/><rect x="61" y="68" width="15" height="4" rx="2" fill="#8c5a3c"/></g>`,
+    "w-ruler": () => `<g transform="rotate(-30 68 72)"><rect x="65" y="36" width="7" height="34" fill="#ffd43b" stroke="#f08c00" stroke-width="1"/>${[40, 46, 52, 58, 64].map(y => `<line x1="65" y1="${y}" x2="68" y2="${y}" stroke="#e67700" stroke-width="1"/>`).join("")}<rect x="61" y="68" width="15" height="4" rx="2" fill="#495057"/></g>`,
+    "w-steel": () => `<g transform="rotate(-30 68 72)">${P("M66 68V38l2.5-5 2.5 5v30z", "#e9ecef", 'stroke="#868e96" stroke-width="1"')}<rect x="60" y="67" width="17" height="4" rx="2" fill="#f59f00"/><rect x="66.5" y="71" width="4" height="7" fill="#8c5a3c"/></g>`,
+    "w-shield": () => P("M18 58h22v12c0 10-6 16-11 18-5-2-11-8-11-18z", "#1c7ed6", 'stroke="#ffd43b" stroke-width="2.5"') + P("M29 62l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z", "#ffd43b"),
+    "w-wand": () => `<g transform="rotate(-25 68 72)"><rect x="66.5" y="48" width="3" height="24" rx="1.5" fill="#5c3a21"/></g>` + P("M77 40l2 5 5 .5-4 3.5 1 5-4-2.7-4 2.7 1-5-4-3.5 5-.5z", "#ffd43b") + C(84, 36, 1.4, "#fff") + C(72, 34, 1, "#fff"),
+    "w-staff": () => `<rect x="69" y="26" width="4" height="62" rx="2" fill="#5f3dc4"/>` + C(71, 24, 6, "#74c0fc", 'stroke="#fff" stroke-width="1.5"') + P("M71 12l-4 8h4l-3 8 8-10h-4l3-6z", "#ffd43b"),
+    "w-laser": () => `<g transform="rotate(-30 68 72)"><rect x="65" y="30" width="6" height="40" rx="3" fill="#63e6be" opacity=".55"/><rect x="66.5" y="31" width="3" height="38" rx="1.5" fill="#e6fcf5"/><rect x="64" y="68" width="8" height="10" rx="2" fill="#495057"/></g>`,
+    "w-trident": () => `<rect x="69" y="30" width="4" height="58" rx="2" fill="#f59f00"/>` + P("M61 34V22l3 4V34zM69 32V14l2-4 2 4v18zM78 34V26l3-4v12z", "#fcc419") + `<rect x="60" y="32" width="22" height="4" rx="2" fill="#f59f00"/>`,
+  };
+  const HELM = {
+    "h-cap": () => P("M33 29c0-10 8-15 17-15s17 5 17 15z", "#e03131") + P("M50 27h24c0 3-2 5-6 5H50z", "#c92a2a") + C(50, 14, 2, "#c92a2a"),
+    "h-goggles": () => `<rect x="33" y="27" width="34" height="5" fill="#495057"/>` + C(43, 30, 6, "#a5d8ff", 'stroke="#495057" stroke-width="2.5"') + C(57, 30, 6, "#a5d8ff", 'stroke="#495057" stroke-width="2.5"') + C(41, 28, 1.6, "#fff"),
+    "h-wizard": () => P("M30 28 50 0l20 28z", "#5f3dc4") + P("M27 26h46v5H27z", "#4c2fa8") + P("M50 9l1.5 3 3.3.4-2.4 2.3.6 3.3-3-1.6-3 1.6.6-3.3-2.4-2.3 3.3-.4z", "#ffd43b"),
+    "h-knight": () => P("M32 36c0-14 8-22 18-22s18 8 18 22v14H32z", "#ced4da", 'stroke="#495057" stroke-width="2"') + `<rect x="37" y="31" width="26" height="4" rx="2" fill="#1e2a38"/>` + P("M50 14V4", "none", 'stroke="#e03131" stroke-width="5" stroke-linecap="round"') + P("M50 38v10", "none", 'stroke="#868e96" stroke-width="2"'),
+    "h-viking": () => P("M32 30c0-11 8-16 18-16s18 5 18 16z", "#adb5bd", 'stroke="#495057" stroke-width="2"') + `<rect x="31" y="27" width="38" height="5" rx="2" fill="#8c5a3c"/>` + P("M33 24c-8-2-12-10-10-16 2 6 6 8 12 9zM67 24c8-2 12-10 10-16-2 6-6 8-12 9z", "#fff4e6", 'stroke="#ced4da" stroke-width="1.5"'),
+    "h-space": () => C(50, 33, 21, "#d0ebff", 'opacity=".35" stroke="#868e96" stroke-width="2.5"') + P("M36 22q6-6 14-6", "none", 'stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"') + `<rect x="38" y="50" width="24" height="4" rx="2" fill="#868e96"/>`,
+    "h-chada": () => P("M36 24h28l-3-6H39z", "#fcc419", 'stroke="#e67700" stroke-width="1"') + P("M39 18h22l-3-6H42z", "#ffd43b", 'stroke="#e67700" stroke-width="1"') + P("M42 12h16L50 0z", "#fcc419", 'stroke="#e67700" stroke-width="1"') + C(50, 21, 2, "#e03131") + C(50, 15, 1.6, "#2b8a3e") + P("M34 24l-2 10M66 24l2 10", "none", 'stroke="#fcc419" stroke-width="3" stroke-linecap="round"'),
+    "h-crown": () => P("M35 22 37 8l7 7 6-10 6 10 7-7 2 14z", "#fcc419", 'stroke="#e67700" stroke-width="1.5"') + C(43, 18, 2, "#e03131") + C(50, 17, 2.2, "#4dabf7") + C(57, 18, 2, "#40c057"),
+  };
+  const PET = {
+    "p-chick": () => C(84, 84, 8, "#ffe066") + C(82, 82, 1.3, "#1e2a38") + C(87, 82, 1.3, "#1e2a38") + P("M83 85h4l-2 2.5z", "#f76707"),
+    "p-kitten": () => P("M77 80l2-8 4 5zM91 80l-2-8-4 5z", "#ffa94d") + C(84, 84, 8, "#ffa94d") + C(81, 83, 1.3, "#1e2a38") + C(87, 83, 1.3, "#1e2a38") + P("M83 86h2l-1 1.4z", "#e8590c"),
+    "p-elephant": () => E(77, 82, 5, 7, "#adb5bd") + E(91, 82, 5, 7, "#adb5bd") + C(84, 82, 8, "#ced4da") + P("M82 86c0 6 2 8 5 8", "none", 'stroke="#ced4da" stroke-width="3" stroke-linecap="round"') + C(81, 80, 1.2, "#1e2a38") + C(87, 80, 1.2, "#1e2a38"),
+    "p-robopup": () => `<rect x="76" y="78" width="16" height="13" rx="4" fill="#adb5bd" stroke="#495057" stroke-width="1.5"/><rect x="74" y="76" width="4" height="7" rx="2" fill="#495057"/><rect x="90" y="76" width="4" height="7" rx="2" fill="#495057"/>` + C(81, 83, 1.6, "#63e6be") + C(87, 83, 1.6, "#63e6be"),
+    "p-dragon": () => P("M78 80l-4-8 7 4zM90 80l4-8-7 4z", "#ffd43b") + C(84, 84, 8, "#12b886") + E(84, 88, 4, 2.5, "#96f2d7") + C(81, 82, 1.4, "#1e2a38") + C(87, 82, 1.4, "#1e2a38"),
+  };
+  function heroSVGBody(parts) {
+    const [b, helm, armor, hand, back, pet] = parts;
+    return (BACK[back] ? BACK[back]() : "") + heroBody(b) + (ARMOR[armor] ? ARMOR[armor]() : "") + (HAND[hand] ? HAND[hand]() : "") + (HELM[helm] ? HELM[helm]() : "") + (PET[pet] ? PET[pet]() : "");
+  }
+  function avatarSVG(id, size = 64, bgId) {
+    const hp = parseHero(id);
+    const body = hp ? heroSVGBody(hp) : (DRAW[id] || DRAW.rookie)();
+    const label = hp ? "hero avatar" : (item(id) || {}).name || "avatar";
+    return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${label}">${body}</svg>`;
+  }
+  // preview a hero wearing one extra item (used by the Hero Locker "try on" cards)
+  const heroWith = (d, it) => { const parts = heroParts(d); const k = SLOTS.findIndex(s => s[0] === it.slot); if (k >= 0) parts[k] = it.id; return heroId(parts); };
+
+  return { KEY, key, student, RULES, SUBJECTS, SUBJECT_OF, level, LEVELS, RANKS, load, save, blank, totals, sync, badges, AVATARS, BGS, STICKERS, BODIES, GEAR, SLOTS, ITEMS, item, owns, buy, equip, unequip, heroParts, heroId, heroWith, isHero, bgCss, avatarSVG, monthOf, thisMonth, demo, need };
 })();
 </script><script>/* Miss K STEM Labs · student account sync (shared by index.html and every course app) */
 const MKAcct = (() => {
@@ -16838,7 +17040,7 @@ const MKAcct = (() => {
   /* rebuild this browser's XP store from the server copy (the server is the source of truth when signed in) */
   function rebuild(r, titles) {
     const d = MXP.blank(), p = r.profile;
-    Object.assign(d.profile, { nick: p.nick || "", grade: String(p.grade || ""), avatar: p.avatar || "rookie", bg: p.bg || "teal", owned: p.owned && p.owned.length ? p.owned : d.profile.owned });
+    Object.assign(d.profile, { nick: p.nick || "", grade: String(p.grade || ""), avatar: p.avatar || "rookie", bg: p.bg || "teal", owned: p.owned && p.owned.length ? p.owned : d.profile.owned }); if (MXP.isHero && MXP.isHero(d.profile.avatar)) d.profile.hero = null;
     d.spent = p.spent || 0;
     d.log = (r.events || []).map(e => ({ t: e.t, s: e.s, c: COURSE_NAME(e.f), f: e.f, l: e.l, n: (titles && titles[e.f + ":" + e.l]) || e.l, k: e.k, xp: e.xp, perfect: e.k === "check" && e.xp >= 30 })).sort((a, b) => a.t - b.t);
     d.log.forEach(e => { const A = d.awarded[e.f + ":" + e.l] || (d.awarded[e.f + ":" + e.l] = {}); if (e.k === "mission") A.m = 1; if (e.k === "practice") A.p = 1; if (e.k === "check") A.c = (A.c || 0) + e.xp; if (e.k === "reflect") A.r = 1; if (e.k === "bonus") A.b = 1; });
